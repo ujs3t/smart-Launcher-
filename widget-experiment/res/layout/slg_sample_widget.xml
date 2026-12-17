@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center"
+    android:padding="16dp" android:background="@drawable/slg_glass_background">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:text="@string/slg_remembrance"
+        android:textColor="#FFFFFFFF" android:textSize="21sp" android:maxLines="2" />
+    <TextClock android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:textColor="#FFFFFFFF" android:textSize="27sp"
+        android:format12Hour="h:mm a" android:format24Hour="HH:mm" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:text="@string/slg_subtitle"
+        android:textColor="#FFE5F5FF" android:textSize="13sp" android:maxLines="2" />
+</LinearLayout>
