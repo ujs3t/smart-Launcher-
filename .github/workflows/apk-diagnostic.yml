@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - '.github/workflows/apk-diagnostic.yml'
+      - 'widget-experiment/**'
+      - 'tests/**'
 
 permissions:
   contents: read
