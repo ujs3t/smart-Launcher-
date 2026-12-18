@@ -9,7 +9,7 @@ spec.loader.exec_module(module)
 class VersionTests(unittest.TestCase):
     def test_version(self):
         result = module.set_version("versionInfo:\n  versionCode: '650480'\n  versionName: 6.5\n", 650481, 'slg-1')
-        self.assertIn("versionCode: '650481'", result)
+        self.assertIn("versionCode: 650481", result)
         self.assertIn("versionName: 'slg-1'", result)
     def test_reject_old(self):
         with self.assertRaises(ValueError):

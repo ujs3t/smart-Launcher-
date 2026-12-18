@@ -12,7 +12,8 @@ def set_version(text: str, code: int, name: str) -> str:
         raise ValueError('invalid version name')
     for field, value in [('versionCode', str(code)), ('versionName', name)]:
         pattern = rf'(?m)^(\s*{field}:\s*).*$'
-        text, count = re.subn(pattern, lambda m: m.group(1) + "'" + value + "'", text)
+        encoded = value if field == 'versionCode' else "'" + value + "'"
+        text, count = re.subn(pattern, lambda m: m.group(1) + encoded, text)
         if count != 1:
             raise ValueError(f'expected exactly one {field}, found {count}')
     return text
