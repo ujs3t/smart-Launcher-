@@ -19,6 +19,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Test version validation
+        run: python3 -m unittest discover -s tests -v
       - name: Download Apktool
         run: |
           curl --fail --location --retry 3 -o "$RUNNER_TEMP/apktool.jar" https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar
@@ -29,5 +31,7 @@ jobs:
           set -euo pipefail
           apk='Smart_Launcher_6_v6.5b48_Pro_[TraidMod.Net].apk'
           java -jar "$RUNNER_TEMP/apktool.jar" d "$apk" -o "$RUNNER_TEMP/decoded"
+          python3 widget-experiment/inject.py "$RUNNER_TEMP/decoded"
+          python3 widget-experiment/set_version.py "$RUNNER_TEMP/decoded/apktool.yml" 650481 slg-test
           java -jar "$RUNNER_TEMP/apktool.jar" b "$RUNNER_TEMP/decoded" -o "$RUNNER_TEMP/diagnostic-unsigned.apk"
-          echo 'Diagnostic only: the output is unchanged and unsigned, not an installable or tested release.'
+          echo 'Diagnostic only: modified output is unsigned, not an installable or runtime-tested release.'
